@@ -33,7 +33,7 @@ export default function BlogPost() {
         <div className="container blog-post__missing">
           <h1>Article not found</h1>
           <p>This post may be unpublished or the link is incorrect.</p>
-          <Link to="/blog" className="btn btn--primary">
+          <Link to="/blog" className="btn btn-main">
             Back to blog
           </Link>
         </div>
@@ -100,10 +100,10 @@ export default function BlogPost() {
         <div className="container blog-post__content" dangerouslySetInnerHTML={{ __html: post.content }} />
 
         <div className="container blog-post__footer">
-          <Link to="/contact" className="btn btn--primary">
+          <Link to="/#contact" className="btn btn-main">
             Start a conversation
           </Link>
-          <Link to="/blog" className="btn btn--ghost">
+          <Link to="/blog" className="btn btn-line">
             More articles
           </Link>
         </div>

@@ -1,16 +1,13 @@
 import { Link } from 'react-router-dom'
-import PageHero from '../components/PageHero'
-import ScrollReveal from '../components/ScrollReveal'
 import Seo from '../components/Seo'
 import { useBlogs } from '../context/BlogContext'
-import { siteImages } from '../data/images'
 import './Blog.css'
 
 function formatDate(value) {
   if (!value) return ''
-  return new Date(value).toLocaleDateString('en-IN', {
+  return new Date(value).toLocaleDateString('en-GB', {
     year: 'numeric',
-    month: 'long',
+    month: 'short',
     day: 'numeric',
   })
 }
@@ -27,47 +24,39 @@ export default function Blog() {
         canonical="https://www.consultgsm.com/blog"
       />
 
-      <PageHero
-        variant="card"
-        eyebrow="Blog"
-        title="Insights for structured growth"
-        lead="Practical perspectives on positioning, acquisition, and scaling with discipline — written for operators and leadership teams."
-        image={siteImages.pageHero.about}
-        imageAlt="Strategic growth insights"
-      />
+      <section className="blog-index">
+        <div className="blog-index__intro">
+          <p className="tag">Insights</p>
+          <h1>Latest insights and growth guides.</h1>
+          <p>Practical perspectives on positioning, acquisition, and scaling with discipline.</p>
+        </div>
 
-      <section className="section blog-index">
-        <div className="container">
-          {loading ? <p className="blog-index__status">Loading articles…</p> : null}
-          {error ? <p className="blog-index__status blog-index__status--error">{error}</p> : null}
+        {loading ? <p className="blog-index__status blog-index__intro">Loading articles…</p> : null}
+        {error ? <p className="blog-index__status blog-index__intro">Articles could not be loaded right now. Please try again shortly.</p> : null}
+        {!loading && !error && publishedPosts.length === 0 ? (
+          <p className="blog-index__status blog-index__intro">No published articles yet. Check back soon.</p>
+        ) : null}
 
-          {!loading && !error && publishedPosts.length === 0 ? (
-            <p className="blog-index__status">No published articles yet. Check back soon.</p>
-          ) : null}
-
-          <div className="blog-index__grid">
-            {publishedPosts.map((post, i) => (
-              <ScrollReveal key={post.id} delay={i * 0.05}>
-                <article className="blog-card">
-                  {post.coverImage ? (
-                    <Link to={`/blog/${post.slug}`} className="blog-card__media">
-                      <img src={post.coverImage} alt="" loading="lazy" />
-                    </Link>
-                  ) : null}
-                  <div className="blog-card__body">
-                    <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
-                    <h2>
-                      <Link to={`/blog/${post.slug}`}>{post.title}</Link>
-                    </h2>
-                    <p>{post.excerpt}</p>
-                    <Link to={`/blog/${post.slug}`} className="blog-card__link">
-                      Read article →
-                    </Link>
-                  </div>
-                </article>
-              </ScrollReveal>
-            ))}
-          </div>
+        <div className="blog-index__grid">
+          {publishedPosts.map((post) => (
+            <article className="blog-card" key={post.id}>
+              {post.coverImage ? (
+                <Link to={`/blog/${post.slug}`} className="blog-card__media">
+                  <img src={post.coverImage} alt="" loading="lazy" />
+                </Link>
+              ) : null}
+              <div className="blog-card__body">
+                <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                <h2>
+                  <Link to={`/blog/${post.slug}`}>{post.title}</Link>
+                </h2>
+                <p>{post.excerpt}</p>
+                <Link to={`/blog/${post.slug}`} className="blog-card__link">
+                  Read article →
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
     </>

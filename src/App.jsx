@@ -1,20 +1,18 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { lazy, Suspense } from 'react'
+import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import Layout from './components/Layout'
 import Home from './pages/Home'
-import About from './pages/About'
-import Services from './pages/Services'
-import Industries from './pages/Industries'
-import Contact from './pages/Contact'
 import Blog from './pages/Blog'
 import BlogPost from './pages/BlogPost'
 import { AuthProvider } from './context/AuthContext'
 import { BlogProvider } from './context/BlogContext'
-import AdminLayout from './admin/AdminLayout'
-import AdminLogin from './admin/AdminLogin'
-import AdminDashboard from './admin/AdminDashboard'
-import AdminBlogList from './admin/AdminBlogList'
-import AdminBlogEditor from './admin/AdminBlogEditor'
+
+const AdminLayout = lazy(() => import('./admin/AdminLayout'))
+const AdminLogin = lazy(() => import('./admin/AdminLogin'))
+const AdminDashboard = lazy(() => import('./admin/AdminDashboard'))
+const AdminBlogList = lazy(() => import('./admin/AdminBlogList'))
+const AdminBlogEditor = lazy(() => import('./admin/AdminBlogEditor'))
 
 export default function App() {
   return (
@@ -22,16 +20,17 @@ export default function App() {
       <AuthProvider>
         <BlogProvider>
           <BrowserRouter>
+            <Suspense fallback={null}>
             <Routes>
-              <Route path="/" element={<Layout />}>
-                <Route index element={<Home />} />
-                <Route path="about" element={<About />} />
-                <Route path="services" element={<Services />} />
-                <Route path="industries" element={<Industries />} />
-                <Route path="contact" element={<Contact />} />
+              <Route path="/" element={<Home />} />
+              <Route element={<Layout />}>
                 <Route path="blog" element={<Blog />} />
                 <Route path="blog/:slug" element={<BlogPost />} />
               </Route>
+              <Route path="about" element={<Navigate to="/#why-gsm" replace />} />
+              <Route path="services" element={<Navigate to="/#services" replace />} />
+              <Route path="industries" element={<Navigate to="/#why-gsm" replace />} />
+              <Route path="contact" element={<Navigate to="/#contact" replace />} />
 
               <Route path="/admin/login" element={<AdminLogin />} />
               <Route path="/admin" element={<AdminLayout />}>
@@ -41,6 +40,7 @@ export default function App() {
                 <Route path="blogs/:id" element={<AdminBlogEditor />} />
               </Route>
             </Routes>
+            </Suspense>
           </BrowserRouter>
         </BlogProvider>
       </AuthProvider>

@@ -21,18 +21,19 @@
   --header-h: 100px;
 }
 
-*,
-*::before,
-*::after {
+.admin-shell,
+.admin-login,
+.admin-shell *,
+.admin-login *,
+.admin-shell *::before,
+.admin-login *::before,
+.admin-shell *::after,
+.admin-login *::after {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
+.admin-shell,
+.admin-login {
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.65;
@@ -41,50 +42,57 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-#root {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-h1,
-h2,
-h3,
-h4 {
+.admin-shell h1,
+.admin-shell h2,
+.admin-shell h3,
+.admin-shell h4,
+.admin-login h1,
+.admin-login h2,
+.admin-login h3,
+.admin-login h4 {
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.15;
   margin: 0;
 }
 
-p {
+.admin-shell p,
+.admin-login p {
   margin: 0 0 1rem;
 }
 
-p:last-child {
+.admin-shell p:last-child,
+.admin-login p:last-child {
   margin-bottom: 0;
 }
 
-a {
+.admin-shell a,
+.admin-login a {
   color: inherit;
   text-decoration: none;
 }
 
-img {
+.admin-shell img,
+.admin-login img {
   max-width: 100%;
   display: block;
 }
 
-ul {
+.admin-shell ul,
+.admin-login ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-button,
-input,
-textarea,
-select {
+.admin-shell button,
+.admin-shell input,
+.admin-shell textarea,
+.admin-shell select,
+.admin-login button,
+.admin-login input,
+.admin-login textarea,
+.admin-login select {
   font: inherit;
   color: inherit;
 }
@@ -125,7 +133,8 @@ select {
   max-width: 42rem;
 }
 
-.btn {
+.admin-shell .btn,
+.admin-login .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -140,7 +149,8 @@ select {
   transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
-.btn:active {
+.admin-shell .btn:active,
+.admin-login .btn:active {
   transform: scale(0.98);
 }
 
